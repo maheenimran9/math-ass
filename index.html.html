@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fun Math for Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --yellow: #FFD43B;
+    --orange: #FF8C42;
+    --pink: #FF6B9D;
+    --blue: #4ECDC4;
+    --purple: #A78BFA;
+    --green: #6BCB77;
+    --red: #FF6B6B;
+    --bg: #FFF9F0;
+    --dark: #2D2D2D;
+    --card-radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Nunito', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background blobs */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, #FFD43B44, transparent 70%);
+    border-radius: 50%;
+    animation: floatBlob 8s ease-in-out infinite;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #4ECDC444, transparent 70%);
+    border-radius: 50%;
+    animation: floatBlob 10s ease-in-out infinite reverse;
+    z-index: 0;
+  }
+
+  @keyframes floatBlob {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(30px, 30px) scale(1.1); }
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--dark);
+    letter-spacing: 1px;
+  }
+  .logo span {
+    color: var(--orange);
+    font-size: 2.4rem;
+  }
+
+  .header-stars {
+    font-size: 1.5rem;
+    animation: twinkle 1.5s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.2); }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 40px;
+    text-align: center;
+  }
+
+  .hero-image-wrap {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid var(--yellow);
+    box-shadow: 0 0 0 8px #FFD43B33, 0 10px 40px rgba(0,0,0,0.12);
+    animation: heroFloat 4s ease-in-out infinite;
+    margin-bottom: 28px;
+  }
+
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero-image-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.4rem;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 420px;
+    font-weight: 600;
+  }
+
+  /* Floating math symbols */
+  .floaters {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .floater {
+    position: absolute;
+    font-size: 1.8rem;
+    opacity: 0.12;
+    animation: rise linear infinite;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0.12; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* GRID */
+  .section-title {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .section-title span {
+    background: var(--yellow);
+    padding: 2px 12px;
+    border-radius: 8px;
+  }
+
+  .grid {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 30px 60px;
+  }
+
+  .card {
+    background: white;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+  }
+
+  .card:hover .card-img img {
+    transform: scale(1.08);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.85rem;
+    color: white;
+    letter-spacing: 0.5px;
+  }
+
+  .card-body {
+    padding: 20px 22px 24px;
+  }
+
+  .card-body h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+
+  .card-body p {
+    font-size: 0.92rem;
+    color: #666;
+    line-height: 1.55;
+    font-weight: 600;
+  }
+
+  .card-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.95rem;
+    padding: 8px 18px;
+    border-radius: 50px;
+    color: white;
+    transition: gap 0.3s;
+  }
+
+  .card:hover .card-arrow {
+    gap: 10px;
+  }
+
+  /* Color themes per card */
+  .card-1 .card-badge { background: var(--green); }
+  .card-1 .card-arrow { background: var(--green); }
+  .card-1 .card-body h3 { color: var(--green); }
+
+  .card-2 .card-badge { background: var(--purple); }
+  .card-2 .card-arrow { background: var(--purple); }
+  .card-2 .card-body h3 { color: var(--purple); }
+
+  .card-3 .card-badge { background: var(--blue); }
+  .card-3 .card-arrow { background: var(--blue); }
+  .card-3 .card-body h3 { color: var(--blue); }
+
+  .card-4 .card-badge { background: var(--orange); }
+  .card-4 .card-arrow { background: var(--orange); }
+  .card-4 .card-body h3 { color: var(--orange); }
+
+  .card-5 .card-badge { background: var(--red); }
+  .card-5 .card-arrow { background: var(--red); }
+  .card-5 .card-body h3 { color: var(--red); }
+
+  .card-6 .card-badge { background: var(--pink); }
+  .card-6 .card-arrow { background: var(--pink); }
+  .card-6 .card-body h3 { color: var(--pink); }
+
+  /* TOP STRIP */
+  .fun-strip {
+    position: relative; z-index: 5;
+    background: var(--yellow);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-bottom: 30px;
+  }
+
+  .fun-strip-inner {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: var(--dark);
+    letter-spacing: 1px;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 28px;
+    padding: 36px;
+    max-width: 520px;
+    width: 90%;
+    position: relative;
+    animation: popIn 0.4s cubic-bezier(.34,1.56,.64,1);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: #e0e0e0; }
+
+  .modal h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+  }
+
+  .modal-subtitle {
+    color: #888; font-weight: 700; margin-bottom: 24px; font-size: 0.95rem;
+  }
+
+  .modal-input-row {
+    display: flex; gap: 10px; margin-bottom: 18px;
+  }
+
+  .modal-input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 3px solid #eee;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal-input:focus { border-color: var(--yellow); }
+
+  .modal-btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .modal-btn:hover { transform: scale(1.05); opacity: 0.9; }
+
+  .modal-result {
+    background: #f9f9f9;
+    border-radius: 18px;
+    padding: 20px;
+    min-height: 80px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.8;
+    color: var(--dark);
+    word-break: break-all;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 5;
+    text-align: center;
+    padding: 24px;
+    font-size: 0.9rem;
+    color: #aaa;
+    font-weight: 600;
+  }
+
+  footer span { color: var(--orange); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header { padding: 14px 20px; }
+    .logo { font-size: 1.5rem; }
+    .hero h1 { font-size: 1.8rem; }
+    .grid { padding: 10px 16px 40px; gap: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating math symbols background -->
+<div class="floaters" id="floaters"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">MATH<span>4</span>KIDS</div>
+  <div class="header-stars">⭐ 🌟 ⭐</div>
+</header>
+
+<!-- FUN STRIP -->
+<div class="fun-strip">
+  <span class="fun-strip-inner">
+    🔢 Count Forward &nbsp;•&nbsp; 🔣 Even &amp; Odd &nbsp;•&nbsp; 🚀 Blast Off! &nbsp;•&nbsp; ✖️ Times Tables &nbsp;•&nbsp; 🔴 Prime Numbers &nbsp;•&nbsp; 🏭 Factorial &nbsp;•&nbsp;
+    🔢 Count Forward &nbsp;•&nbsp; 🔣 Even &amp; Odd &nbsp;•&nbsp; 🚀 Blast Off! &nbsp;•&nbsp; ✖️ Times Tables &nbsp;•&nbsp; 🔴 Prime Numbers &nbsp;•&nbsp; 🏭 Factorial &nbsp;•&nbsp;
+  </span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-image-wrap">
+    <img src="https://img.freepik.com/free-vector/lighthouse-sea-shore-beacon-building-nature-landscape_107791-6327.jpg" alt="Welcome Lighthouse"/>
+  </div>
+  <h1>Welcome to Math4Kids! 🎉</h1>
+  <p>Your guiding light through the world of math. Pick a topic and start learning!</p>
+</div>
+
+<!-- SECTION TITLE -->
+<div class="section-title"><span>Choose a Topic</span></div>
+
+<!-- CARDS GRID -->
+<div class="grid">
+
+  <!-- Card 1: Forward Counting -->
+  <div class="card card-1" onclick="openModal('forward')">
+    <div class="card-img">
+      <img src="https://images.stockcake.com/public/2/9/5/29560dc4-970a-4c71-9820-ac09fd55cf15_medium/magical-math-adventure-stockcake.jpg" alt="Forward Counting"/>
+      <div class="card-badge">+1 +2 +3</div>
+    </div>
+    <div class="card-body">
+      <h3>⬆️ Step Up! (Forward Counting)</h3>
+      <p>Let's climb the number ladder! Start from one and see how high you can go.</p>
+      <div class="card-arrow">Start counting →</div>
+    </div>
+  </div>
+
+  <!-- Card 2: Factorial -->
+  <div class="card card-2" onclick="openModal('factorial')">
+    <div class="card-img">
+      <img src="https://images.stockcake.com/public/c/8/b/c8b56904-f72e-4230-915b-8496d4806c6e_medium/playful-math-adventure-stockcake.jpg" alt="Factorial"/>
+      <div class="card-badge">n!</div>
+    </div>
+    <div class="card-body">
+      <h3>🏭 Factorial Factory!</h3>
+      <p>Drop in a small number and watch it grow huge with multiplication power.</p>
+      <div class="card-arrow">Try factorial →</div>
+    </div>
+  </div>
+
+  <!-- Card 3: Backward Counting -->
+  <div class="card card-3" onclick="openModal('backward')">
+    <div class="card-img">
+      <img src="https://images.stockcake.com/public/3/0/2/3021a04a-5346-48b1-8188-702802fb32a6_large/colorful-number-world-stockcake.jpg" alt="Backward Counting"/>
+      <div class="card-badge">3 2 1 🚀</div>
+    </div>
+    <div class="card-body">
+      <h3>🚀 Blast Off! (Backward Counting)</h3>
+      <p>3… 2… 1… Count backward and launch your rocket into the stars!</p>
+      <div class="card-arrow">Launch! →</div>
+    </div>
+  </div>
+
+  <!-- Card 4: Even & Odd -->
+  <div class="card card-4" onclick="openModal('evenodd')">
+    <div class="card-img">
+      <img src="https://images.stockcake.com/public/0/1/3/01366253-15eb-4daa-bedf-ebf443fd437a/colorful-data-exploration-stockcake.jpg" alt="Even and Odd"/>
+      <div class="card-badge">2 4 6 / 1 3 5</div>
+    </div>
+    <div class="card-body">
+      <h3>👥 Twin or Solo? (Even &amp; Odd)</h3>
+      <p>Does the number have a partner or stand alone? Let's find out!</p>
+      <div class="card-arrow">Check now →</div>
+    </div>
+  </div>
+
+  <!-- Card 5: Prime Numbers -->
+  <div class="card card-5" onclick="openModal('prime')">
+    <div class="card-img">
+      <img src="https://images.stockcake.com/public/b/d/5/bd5017c6-ac4c-4a0d-bc18-eb88b71cd3cb/statistics-come-alive-stockcake.jpg" alt="Prime Numbers"/>
+      <div class="card-badge">2, 3, 5, 7…</div>
+    </div>
+    <div class="card-body">
+      <h3>💎 The Unique Ones (Prime Numbers)</h3>
+      <p>Special numbers that only divide by themselves and 1 — one of a kind!</p>
+      <div class="card-arrow">Explore primes →</div>
+    </div>
+  </div>
+
+  <!-- Card 6: Times Tables -->
+  <div class="card card-6" onclick="openModal('tables')">
+    <div class="card-img">
+      <img src="https://images.stockcake.com/public/6/a/4/6a4d5a86-6fcb-4200-848e-d189e57c86ae/math-fantasy-land-stockcake.jpg" alt="Times Tables"/>
+      <div class="card-badge">× Magic</div>
+    </div>
+    <div class="card-body">
+      <h3>✨ Times Table Magic! (Multiplication)</h3>
+      <p>Learn shortcuts to multiply super fast — like a math superpower!</p>
+      <div class="card-arrow">Learn tables →</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>Made with <span>♥</span> for curious young minds &nbsp;|&nbsp; Math4Kids Clone</footer>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeIfOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+  // Floating symbols
+  const symbols = ['➕','➖','✖️','➗','🔢','💯','🔣','⚡','🌟','🎯','🏆','💡'];
+  const floaters = document.getElementById('floaters');
+  for(let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'floater';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (8 + Math.random() * 12) + 's';
+    el.style.animationDelay = (Math.random() * 10) + 's';
+    el.style.fontSize = (1.2 + Math.random() * 1.5) + 'rem';
+    floaters.appendChild(el);
+  }
+
+  const modals = {
+    forward: {
+      title: '⬆️ Forward Counting',
+      subtitle: 'Count up from any number!',
+      color: '#6BCB77',
+      html: `
+        <div class="modal-input-row">
+          <input class="modal-input" id="fc-start" type="number" placeholder="Start (e.g. 1)" min="0"/>
+          <input class="modal-input" id="fc-end" type="number" placeholder="End (e.g. 20)" min="0"/>
+          <button class="modal-btn" style="background:#6BCB77" onclick="doForward()">Go!</button>
+        </div>
+        <div class="modal-result" id="fc-result">Enter numbers above and press Go!</div>
+      `,
+    },
+    backward: {
+      title: '🚀 Blast Off! Backward Counting',
+      subtitle: 'Count down like a rocket launch!',
+      color: '#4ECDC4',
+      html: `
+        <div class="modal-input-row">
+          <input class="modal-input" id="bc-start" type="number" placeholder="Start (e.g. 20)" min="0"/>
+          <input class="modal-input" id="bc-end" type="number" placeholder="End (e.g. 1)" min="0"/>
+          <button class="modal-btn" style="background:#4ECDC4" onclick="doBackward()">🚀 Go!</button>
+        </div>
+        <div class="modal-result" id="bc-result">Enter numbers above and press Go!</div>
+      `,
+    },
+    factorial: {
+      title: '🏭 Factorial Factory',
+      subtitle: 'How big can it get? n! = n × (n-1) × … × 1',
+      color: '#A78BFA',
+      html: `
+        <div class="modal-input-row">
+          <input class="modal-input" id="fact-n" type="number" placeholder="Enter n (e.g. 7)" min="0" max="20"/>
+          <button class="modal-btn" style="background:#A78BFA" onclick="doFactorial()">Calculate!</button>
+        </div>
+        <div class="modal-result" id="fact-result">Enter a number (0–20) above!</div>
+      `,
+    },
+    evenodd: {
+      title: '👥 Twin or Solo?',
+      subtitle: 'Is it Even or Odd?',
+      color: '#FF8C42',
+      html: `
+        <div class="modal-input-row">
+          <input class="modal-input" id="eo-num" type="number" placeholder="Enter a number"/>
+          <button class="modal-btn" style="background:#FF8C42" onclick="doEvenOdd()">Check!</button>
+        </div>
+        <div class="modal-result" id="eo-result">Type any number and check!</div>
+      `,
+    },
+    prime: {
+      title: '💎 Prime Numbers',
+      subtitle: 'Find all prime numbers up to N!',
+      color: '#FF6B6B',
+      html: `
+        <div class="modal-input-row">
+          <input class="modal-input" id="pr-n" type="number" placeholder="Up to (e.g. 50)" min="2" max="200"/>
+          <button class="modal-btn" style="background:#FF6B6B" onclick="doPrime()">Find Primes!</button>
+        </div>
+        <div class="modal-result" id="pr-result">Enter a number to find all primes up to it!</div>
+      `,
+    },
+    tables: {
+      title: '✨ Times Table Magic',
+      subtitle: 'See the multiplication table for any number!',
+      color: '#FF6B9D',
+      html: `
+        <div class="modal-input-row">
+          <input class="modal-input" id="tb-n" type="number" placeholder="Number (e.g. 7)" min="1" max="99"/>
+          <input class="modal-input" id="tb-upto" type="number" placeholder="Up to (e.g. 10)" min="1" max="20"/>
+          <button class="modal-btn" style="background:#FF6B9D" onclick="doTable()">Show!</button>
+        </div>
+        <div class="modal-result" id="tb-result">Enter a number and see its table!</div>
+      `,
+    }
+  };
+
+  function openModal(key) {
+    const m = modals[key];
+    document.getElementById('modal-content').innerHTML = `
+      <h2 style="color:${m.color}">${m.title}</h2>
+      <div class="modal-subtitle">${m.subtitle}</div>
+      ${m.html}
+    `;
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+  }
+
+  function closeIfOutside(e) {
+    if(e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  // ---- Math Functions ----
+
+  function doForward() {
+    const s = parseInt(document.getElementById('fc-start').value);
+    const e = parseInt(document.getElementById('fc-end').value);
+    if(isNaN(s) || isNaN(e)) { document.getElementById('fc-result').textContent = '⚠️ Please enter both numbers!'; return; }
+    if(s > e) { document.getElementById('fc-result').textContent = '⚠️ Start must be less than End!'; return; }
+    const nums = [];
+    for(let i = s; i <= e; i++) nums.push(i);
+    document.getElementById('fc-result').innerHTML = `<span style="color:#6BCB77;font-size:1.3rem">🎯 ${nums.join(' → ')}</span>`;
+  }
+
+  function doBackward() {
+    const s = parseInt(document.getElementById('bc-start').value);
+    const e = parseInt(document.getElementById('bc-end').value);
+    if(isNaN(s) || isNaN(e)) { document.getElementById('bc-result').textContent = '⚠️ Please enter both numbers!'; return; }
+    if(s < e) { document.getElementById('bc-result').textContent = '⚠️ Start must be greater than End!'; return; }
+    const nums = [];
+    for(let i = s; i >= e; i--) nums.push(i);
+    document.getElementById('bc-result').innerHTML = `<span style="color:#4ECDC4;font-size:1.3rem">🚀 ${nums.join(' → ')}</span>`;
+  }
+
+  function doFactorial() {
+    const n = parseInt(document.getElementById('fact-n').value);
+    if(isNaN(n) || n < 0 || n > 20) { document.getElementById('fact-result').textContent = '⚠️ Enter a number from 0 to 20!'; return; }
+    let result = 1;
+    const steps = [];
+    if(n === 0) { steps.push('0! = 1'); }
+    else {
+      for(let i = 1; i <= n; i++) { result *= i; steps.push(i); }
+    }
+    const stepStr = n === 0 ? '0! = 1' : steps.join(' × ') + ' = ' + result.toLocaleString();
+    document.getElementById('fact-result').innerHTML = `<span style="color:#A78BFA;font-size:1.1rem">🏭 ${n}! = ${result.toLocaleString()}</span><br/><small style="color:#999">${stepStr}</small>`;
+  }
+
+  function doEvenOdd() {
+    const n = parseInt(document.getElementById('eo-num').value);
+    if(isNaN(n)) { document.getElementById('eo-result').textContent = '⚠️ Please enter a number!'; return; }
+    const even = n % 2 === 0;
+    document.getElementById('eo-result').innerHTML = even
+      ? `<span style="color:#FF8C42;font-size:1.4rem">👥 ${n} is <strong>EVEN</strong> — it has a partner!</span>`
+      : `<span style="color:#FF8C42;font-size:1.4rem">🙋 ${n} is <strong>ODD</strong> — it stands alone!</span>`;
+  }
+
+  function doPrime() {
+    const n = parseInt(document.getElementById('pr-n').value);
+    if(isNaN(n) || n < 2 || n > 200) { document.getElementById('pr-result').textContent = '⚠️ Enter a number from 2 to 200!'; return; }
+    const primes = [];
+    for(let i = 2; i <= n; i++) {
+      let isPrime = true;
+      for(let j = 2; j <= Math.sqrt(i); j++) { if(i % j === 0) { isPrime = false; break; } }
+      if(isPrime) primes.push(i);
+    }
+    document.getElementById('pr-result').innerHTML = `<span style="color:#FF6B6B">💎 Found ${primes.length} primes up to ${n}:</span><br/><span style="font-size:1rem">${primes.join(', ')}</span>`;
+  }
+
+  function doTable() {
+    const n = parseInt(document.getElementById('tb-n').value);
+    const upto = parseInt(document.getElementById('tb-upto').value) || 10;
+    if(isNaN(n) || n < 1) { document.getElementById('tb-result').textContent = '⚠️ Enter a valid number!'; return; }
+    let rows = '';
+    for(let i = 1; i <= upto; i++) {
+      rows += `${n} × ${i} = <strong>${n * i}</strong><br/>`;
+    }
+    document.getElementById('tb-result').innerHTML = `<span style="color:#FF6B9D">✨ Table of ${n}:</span><br/>${rows}`;
+  }
+</script>
+</body>
+</html>
